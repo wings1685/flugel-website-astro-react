@@ -23,6 +23,7 @@ Solid / Svelte / Vue は、自作の SSR 安全なグローバルストア機構
 - SolidStart から各インテグレーションへの翻訳（静的コンポーネントは Solid JSX → Astro JSX、動的コンポーネントは JSX → React JSX、Signal → State）
 - Meta 生成機構を Astro に合わせた上で適用（Solid JSX → Astro JSX、SiteMeta コンポーネント → Layout コンポーネント）
 - Shiki コードの色付け実行を Astro 標準の Code コンポーネントでビルド時に生成、クライアント時の実行なし
+- MPA / SPA での Performance タブで、トップアクセス・リンク遷移・戻る進む遷移の LCP を計測
 
 ## Replaced Festival Repositories
 
@@ -37,8 +38,8 @@ Solid / Svelte / Vue は、自作の SSR 安全なグローバルストア機構
 ## Related Articles
 
 - [同一サイトの 9 フレームワークパターンでのリプレイス祭](https://wings.hatenablog.com/entry/replaceFestival)
-- [【極限編】同一 Astro 上で Solid / Svelte / Vue / React それぞれの処理速度を計測してみた（Qwik は無し）](https://wings.hatenablog.com/entry/benchmarkExtreme)
 - [Meta 生成機構祭](https://wings.hatenablog.com/entry/metaFestival)
+- [Astro の MPA / SPA で Performance タブでの数値に差は出るだろうか](https://wings.hatenablog.com/entry/AstroMPAvSPA)
 
 ## Folder Map
 
