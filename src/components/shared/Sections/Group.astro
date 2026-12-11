@@ -1,10 +1,8 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-import type { Directions, Sizes } from "@/_global/types/components"
-import type { DeepGuard } from "@/_global/types/types";
+import type { AstroHTMLAttributes, Directions, Sizes, DeepGuard } from "@/_global/types/types";
 import "./Group.sass";
 
-type Props = HTMLAttributes<'div'> & {
+type Props = AstroHTMLAttributes['div'] & {
 	direction?: Directions;
 	marginSize?: Extract<Sizes, 'small' | 'medium' | 'large' | 'none'>;
 }

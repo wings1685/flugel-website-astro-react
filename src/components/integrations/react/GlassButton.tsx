@@ -1,44 +1,49 @@
 import clsx from "clsx";
 import { useStore } from "@/_global/piquo";
-import type { ReactNode } from "react";
 import type { DeepGuard } from "@/_global/types/types";
-import type { AsLink, AsDiv } from "@/_global/types/components";
+import type { ReactHTMLAttributes } from "./_models/types";
 import "@/components/shared/Sections/Glass.sass";
+import { useMemo } from "react";
 
-type Props = {
-	children: ReactNode;
-	className?: string;
-} & ( | (AsLink & {
+type LinkProps = ReactHTMLAttributes['a'] & {
 	href: string;
 	target?: '_blank';
-}) | (AsDiv & {
-	as: 'div';
+};
+type ButtonProps = ReactHTMLAttributes['button'] & {
 	href?: never;
 	target?: never;
-}));
+};
+type Props = LinkProps | ButtonProps;
 
 export default function GlassButton(props: DeepGuard<Props>) {
 	const { navOpened$ } = useStore('navOpened');
 
-	const handleClick = (e?: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-		if (e) {
-			e.preventDefault();
-			navOpened$.set(!navOpened$.get());
-		} else {
-			navOpened$.set(false);
-		}
+	const isLink = useMemo(() => {
+		return !!props.href
+	}, [ props.href ]);
+
+	const handleClick = () => {
+		navOpened$.set(false);
 	};
-	if (props.as === 'a') {
+	const handleTouchEnd = () => {
+		navOpened$.set(!navOpened$.get());
+	};
+
+	if (isLink) {
+		const linkProps = props as ReactHTMLAttributes['a'];
+
 		return (
-			<a { ...props } onClick={ e => handleClick() } className={ clsx('glass mini is_dark', props.className) }>
+			<a { ...linkProps } onClick={ handleClick } className={ clsx('glass mini is_dark', props.className) }>
 				{ props.children }
 			</a>
 		)
 	}
 
+	const buttonProps = props as ReactHTMLAttributes['button'];
+
 	return (
-		<div { ...props } onClick={ e => handleClick(e) } className={ clsx('glass mini is_dark', props.className) }>
+		<button { ...buttonProps } type="button" onTouchEnd={ handleTouchEnd } className={ clsx('glass mini is_dark', props.className) }>
 			{ props.children }
-		</div>
+		</button>
 	)
 }

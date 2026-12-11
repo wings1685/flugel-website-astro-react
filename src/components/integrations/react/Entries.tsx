@@ -37,7 +37,7 @@ export default function Entries(props: DeepGuard<Props>) {
 			{entries.map(entry => (
 				<li key={ entry.link }>
 					<article>
-						<GlassButton as="a" href={ entry.link } target="_blank">
+						<GlassButton href={ entry.link } target="_blank">
 							<p>{ entry.title }</p>
 							{ props.children }
 						</GlassButton>

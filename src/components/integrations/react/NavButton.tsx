@@ -2,10 +2,10 @@ import clsx from "clsx";
 import { useStore } from "@/_global/piquo";
 import type { Months } from "@/_global/lib/shared";
 import type { DeepGuard } from "@/_global/types/types";
-import type { ButtonAttributes } from "@/_global/types/components";
+import type { ReactHTMLAttributes } from "./_models/types";
 import "@/components/shared/Sections/Glass.sass";
 
-type Props = ButtonAttributes & {
+type Props = ReactHTMLAttributes['button'] & {
 	month: Months;
 	name: string;
 };
@@ -13,14 +13,12 @@ type Props = ButtonAttributes & {
 export default function NavButton(props: DeepGuard<Props>) {
 	const { selectedMonth$ } = useStore('selectedMonth');
 
-	const handleClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, key: Months) => {
-		e.preventDefault();
-
+	const handleClick = () => {
 		if (selectedMonth$.get()) return;
 
-		selectedMonth$.set(key);
+		selectedMonth$.set(props.month);
 	};
 	return (
-		<button onClick={ e => handleClick(e, props.month) } className={ clsx('glass mini is_dark btn_nav', props.className) } data-testid="btn-nav" data-month={ props.month }>{ props.name }</button>
+		<button type="button" onClick={ handleClick } className={ clsx('glass mini is_dark btn_nav', props.className) } data-testid="btn-nav" data-month={ props.month }>{ props.name }</button>
 	)
 }

@@ -16,3 +16,5 @@ export const monthData = {
 } as const;
 export const months = Object.keys(monthData);
 export type Months = typeof months[number];
+
+export const isSPA = false;

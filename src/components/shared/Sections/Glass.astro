@@ -1,17 +1,16 @@
 ---
 import { Section } from "./";
-import type { HTMLAttributes } from "astro/types";
-import type { DeepGuard } from "@/_global/types/types";
+import type { AstroHTMLAttributes, DeepGuard } from "@/_global/types/types";
 import "./Glass.sass";
 
 type Props = {
 	mini?: boolean;
 	isDark?: boolean;
-} & ( | (HTMLAttributes<'div'> & {
+} & ((AstroHTMLAttributes['div'] & {
 	as?: 'div';
-}) | (HTMLAttributes<'section'> & {
-	as?: 'section';
-}) );
+}) | (AstroHTMLAttributes['section'] & {
+	as: 'section';
+}));
 
 const props: DeepGuard<Props> = Astro.props;
 const Component = props.as === 'section' ? Section : props.as || 'div';

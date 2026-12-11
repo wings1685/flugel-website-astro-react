@@ -1,9 +1,8 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-import type { DeepGuard } from "@/_global/types/types";
+import type { AstroHTMLAttributes, DeepGuard } from "@/_global/types/types";
 import "./Box.sass";
 
-const props: DeepGuard<HTMLAttributes<'div'>> = Astro.props;
+const props: DeepGuard<AstroHTMLAttributes['div']> = Astro.props;
 ---
 <div class:list={[ 'box', props.class ]} { ...props }>
 	<slot />
