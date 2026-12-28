@@ -12,9 +12,9 @@
     "build:spa": "astro build --mode spa",
     "preview": "astro preview",
     "astro": "astro",
-	"test": "astro build && npx playwright test",
-	"test:spa": "astro build:spa && npx playwright test",
-	"test:ui": "astro build && npx playwright test --ui"
+    "test": "astro build && npx playwright test",
+    "test:spa": "astro build:spa && npx playwright test",
+    "test:ui": "astro build && npx playwright test --ui"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.5",
@@ -36,6 +36,7 @@
     "@playwright/test": "^1.65.0",
     "@rollup/plugin-yaml": "^5.0.0",
     "@types/node": "^26.6.6",
-    "sass-embedded": "^1.108.2"
+    "sass-embedded": "^1.108.2",
+    "wrangler": "^4.177.0"
   }
 }
